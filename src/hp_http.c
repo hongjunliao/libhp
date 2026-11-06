@@ -220,7 +220,7 @@ static hp_io_t * hp_httpreq_on_new(hp_io_t * cio, hp_sock_t fd)
 	if(hp_log_level > 0){
 		char buf[64] = "";
 		hp_log(stdout, "%s: new HTTP connection from '%s', total=%d\n", __FUNCTION__
-				, hp_addr4name(&cio->addr, ":", buf, sizeof(buf)),
+				, hp_addr4name((struct sockaddr_in *)&cio->addr, ":", buf, sizeof(buf)),
 				hp_http_count(req->http));
 	}
 #endif
@@ -316,7 +316,7 @@ static void hp_httpreq_on_delete(hp_io_t * io, int err, char const * errstr)
 	if(hp_log_level > 0){
 		char buf[64] = "";
 		hp_log(stdout, "%s: delete HTTP connection '%s', %d/'%s' total=%d\n", __FUNCTION__
-				, hp_addr4name(&io->addr, ":", buf, sizeof(buf)), err, errstr, hp_http_count(req->http));
+				, hp_addr4name((struct sockaddr_in *)&io->addr, ":", buf, sizeof(buf)), err, errstr, hp_http_count(req->http));
 	}
 #endif
 

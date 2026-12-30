@@ -58,32 +58,32 @@ set(g_withs
 		ZLIB MYSQL BDB CURL MQTT
 		CJSON OPTPARSE REDIS REDIS SECP256K1
 		ZLOG HTTP REDIS 1 1
-		HTTP 1 1 1
+		HTTP 1 1 1 SECP256K1
 	)
 set(g_hdrs
 		zlib.h  mysql/mysql.h db.h curl/curl.h MQTTAsync.h
 		cjson/cJSON.h optparse.h uuid/uuid.h uv.h .nullfilesub.h
 		zlog.h http_parser.h .nullfilesub.h .nullfilesrc.h .nullfilesrc.h
-		.nullfilesrc.h .nullfilesrc.h .nullfilesrc.h .nullfilesrc.h
+		.nullfilesrc.h .nullfilesrc.h .nullfilesrc.h .nullfilesrc.h .nullfilesub.h
 	)
 set(g_incs
 		deps/zlib/include/ deps/ deps/db/include/ deps/ deps/paho.mqtt.c/include/
 		deps/ deps/ deps/ deps/uv/include/ deps/secp256k1/include/
 		deps/zlog/include/ deps/http-parser/ deps/ deps/ deps/
-		deps deps/ deps/ "${PROJECT_BINARY_DIR}/ include/"
+		deps deps/ deps/ "${PROJECT_BINARY_DIR}/ include/" deps/univalue/include
 	)
 	
 set(g_deps
 		zlib mysqlclient bdb curl paho.mqtt.c
 		cjson optparse uuid uv secp256k1
 		zlog http-parser hiredis .src sds
-		libyuarel c-vector inih .src
+		libyuarel c-vector inih .src univalue
 	)
 set(g_libs
 		z mysqlclient db curl ${path_mqtt_lib}
 		cjson c uuid ${uv_lib} secp256k1
 		zlog http_parser hiredis "deps/redis/src/adlist.c deps/redis/src/dict.c deps/redis/src/siphash.c deps/redis/src/mt19937-64.c deps/redis/src/zmalloc.c" ${sds_lib}
-		"deps/libyuarel/yuarel.c" "deps/c-vector/*.c deps/c-vector/*.cc" deps/inih/*.c "src/*.c src/*.cpp src/btc/*.cpp src/btc/*.c"
+		"deps/libyuarel/yuarel.c" "deps/c-vector/*.c deps/c-vector/*.cc" deps/inih/*.c "src/*.c src/*.cpp src/btc/*.cpp src/btc/*.c" univalue
 	)
 ###########################################################################################
 
@@ -119,6 +119,10 @@ endif()
 ###########################################################################################
 add_executable(test-libhp test/test.cpp )
 target_link_libraries(test-libhp libhp )
+if(LIBHP_WITH_SECP256K1)
+	target_link_directories(test-libhp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib)
+	target_link_libraries(test-libhp hp_wallet_extern bitcoin_crypto   )
+endif()
 
 ###########################################################################################
 configure_file(

@@ -50,6 +50,7 @@
 #include "hp_stdlib.h"  /*  */
 #include "hp_poll.h"  /*  */
 #include "hp_time.h"  /*  */
+#include "btc/hp_wallet.h"  /*  */
 #include "hp_assert.h"
 
 #endif /* LIBHP_HP_HDRS_H */

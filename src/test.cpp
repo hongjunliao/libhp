@@ -134,6 +134,10 @@ hp_ini * hp_config_test = &definiobj;
 	 run_test(test_hp_net_main);
 	 run_test(test_hp_str_main);
 	 run_test(test_hp_dict_main);
+#ifdef LIBHP_WITH_SECP256K1
+ 	run_test(test_hp_wallet_main);
+	return 0;
+#endif // LIBHP_WITH_SECP256K1
 #ifdef LIBHP_WITH_HTTP
 	 run_test(test_hp_url_main);
 #endif
@@ -208,7 +212,6 @@ hp_ini * hp_config_test = &definiobj;
 	 run_test(test_hp_expire_main);
 #endif
 #endif
-
 	 cfg("#unload");
 	 return rc;
  }
